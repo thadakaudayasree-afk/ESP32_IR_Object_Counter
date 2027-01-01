@@ -1,236 +1,178 @@
-ESP32 IR Object Counter with OLED Display
+# ESP32 IR Object Counter using ESP-IDF
 
-1. Project Overview
+## 📌 Project Overview
 
-The ESP32 IR Object Counter with OLED Display is an embedded systems project that detects objects using an Infrared (IR) sensor and counts the detected objects.
+The ESP32 IR Object Counter is an embedded systems project developed using the ESP32 microcontroller and ESP-IDF framework.
 
-The ESP32 microcontroller reads the digital output of the IR sensor, processes the detection signal, and updates the object count on a 0.96-inch OLED display.
+The project uses an Infrared (IR) sensor to detect objects and counts the number of detected objects. The count is displayed on an OLED display.
 
-An LED provides a visual indication whenever an object is detected.
+An LED is also used as a visual indicator during object detection.
 
-This project is developed using Embedded C and the ESP-IDF framework.
+This project demonstrates the practical implementation of GPIO interfacing, sensor interfacing, I2C communication, and embedded C programming using ESP-IDF.
 
-2. Project Objectives
+## 🎯 Objectives
 
-- Interface an IR sensor with the ESP32.
-- Detect objects using a digital input signal.
-- Implement object counting using Embedded C.
-- Display the count on an OLED display.
-- Control an LED based on object detection.
-- Understand GPIO and I2C communication.
-- Implement software debouncing.
-- Gain practical experience with ESP-IDF.
+- Understand ESP32 GPIO configuration.
+- Interface an IR sensor with ESP32.
+- Implement object detection using an IR sensor.
+- Display the object count on an OLED display.
+- Understand I2C communication.
+- Implement embedded programming using ESP-IDF.
+- Gain practical experience with ESP32 hardware interfacing.
 
-3. Hardware Components
+## 🛠️ Hardware Components
 
-Component| Purpose
-ESP32 DevKit C V4| Main microcontroller
-HW-201 IR Obstacle Detection Sensor| Object detection
-0.96-inch OLED Display (SSD1306, 128×64)| Displays object count
-LED| Visual detection indication
-220Ω Resistor| Limits LED current
-Breadboard| Circuit prototyping
-Jumper Wires| Electrical connections
-USB Cable| Programming and power
+| Component | Purpose |
+|---|---|
+| ESP32 DevKit | Main microcontroller |
+| IR Sensor | Detects objects |
+| OLED Display (I2C) | Displays object count |
+| LED | Visual detection indicator |
+| 220Ω Resistor | Limits LED current |
+| Breadboard | Circuit connections |
+| Jumper Wires | Electrical connections |
+| USB Cable | Programming and power |
 
-4. Circuit Diagram
-
-The following circuit diagram illustrates the connections between the ESP32, IR sensor, OLED display and LED.
-
-"ESP32 IR Object Counter Circuit Diagram" (IR OBJECT COUNTER CIRCUIT DIAGRAM.jpeg)
-
-Note: This is an illustrative wiring diagram. Verify the actual module pinouts and supply-voltage requirements before making hardware connections.
-
-5. Pin Connections
-
-IR Sensor to ESP32
-
-IR Sensor Pin| ESP32 Pin
-VCC| 3.3V, if supported by the module
-GND| GND
-OUT| GPIO 27
-
-OLED Display to ESP32
-
-OLED Pin| ESP32 Pin
-VCC| 3.3V, if supported by the module
-GND| GND
-SDA| GPIO 21
-SCL| GPIO 22
-
-LED to ESP32
-
-LED Connection| ESP32 Pin
-Anode (+)| GPIO 19 through 220Ω resistor
-Cathode (−)| GND
-
-Important: All components must share a common ground. The ESP32 GPIO pins use 3.3V logic. Ensure the IR sensor output is safe for the ESP32.
-
-6. Software Requirements
+## 💻 Software Requirements
 
 - Visual Studio Code
 - ESP-IDF Extension
 - ESP-IDF Framework
 - Embedded C
-- Git
-- GitHub
+- Git and GitHub
 
-7. System Working Principle
+## 🔌 Pin Connections
 
-The system works as follows:
+### IR Sensor to ESP32
 
-1. The IR sensor detects an object in front of it.
-2. The sensor changes its digital output according to object detection.
+| IR Sensor | ESP32 |
+|---|---|
+| VCC | 3.3V |
+| GND | GND |
+| OUT | GPIO 27 |
+
+### OLED Display to ESP32
+
+| OLED Pin | ESP32 |
+|---|---|
+| VCC | 3.3V |
+| GND | GND |
+| SDA | GPIO 21 |
+| SCL | GPIO 22 |
+
+### LED to ESP32
+
+| LED Connection | ESP32 |
+|---|---|
+| Anode (+) | GPIO 19 through 220Ω resistor |
+| Cathode (-) | GND |
+
+**Note:** All components share a common ground. Verify the IR sensor's voltage requirements before powering it.
+
+## ⚙️ Working Principle
+
+1. The IR sensor detects an object using infrared light.
+2. When an object is detected, the sensor generates a digital output signal.
 3. The ESP32 reads the sensor output through GPIO 27.
-4. The program checks the sensor signal and applies software debouncing.
-5. When a valid detection is confirmed, the object count increases.
-6. The LED connected to GPIO 19 turns ON during detection.
-7. When the object is no longer detected, the LED turns OFF.
-8. The OLED display shows the updated object count.
+4. The object count is updated based on the detection.
+5. The OLED display shows the updated object count.
+6. The LED provides a visual indication during detection.
 
-Sensor logic: The program assumes an active-LOW sensor output. A LOW signal represents object detection.
+## 🧠 Concepts Used
 
-8. Project Features
+- ESP32 GPIO
+- Digital Input and Output
+- IR Sensor Interfacing
+- I2C Communication
+- OLED Display Interfacing
+- Embedded C Programming
+- ESP-IDF Framework
+- Microcontroller and Peripheral Interfacing
 
-- IR-based object detection.
-- Automatic object counting.
-- Real-time count display on OLED.
-- LED indication during object detection.
-- Software debouncing.
-- ESP32 GPIO interfacing.
-- I2C communication with OLED.
-- ESP-IDF-based development.
+## 🔧 Development Environment
 
-9. Technical Implementation
+The project was developed using ESP-IDF in Visual Studio Code.
 
-9.1 GPIO Interfacing
+The ESP32 was programmed using the ESP-IDF build, flash, and monitor workflow.
 
-GPIO stands for General Purpose Input/Output.
+## ▶️ Build, Flash and Monitor
 
-- GPIO 27 is configured as an input for the IR sensor.
-- GPIO 19 is configured as an output for the LED.
-- An internal pull-up configuration is used for the sensor input.
+The following ESP-IDF commands can be used from the project directory:
 
-9.2 I2C Communication
+**Build the project:**
 
-I2C stands for Inter-Integrated Circuit.
+```bash
+idf.py build
+```
 
-It is a communication protocol that uses two signal lines:
+**Flash the firmware:**
 
-- SDA – Serial Data
-- SCL – Serial Clock
+```bash
+idf.py -p COM3 flash
+```
 
-The OLED display communicates with the ESP32 using I2C at address "0x3C".
+**Start serial monitor:**
 
-9.3 Software Debouncing
+```bash
+idf.py -p COM3 monitor
+```
 
-Sensor signals can fluctuate briefly during detection.
+Replace COM3 with the actual ESP32 serial port if it is different.
 
-Software debouncing helps prevent unwanted repeated counts caused by unstable input signals.
+To exit the monitor, press `Ctrl + ]`.
 
-A debounce interval of 60 milliseconds is used in this project.
+## 📸 Project Demonstration
 
-9.4 FreeRTOS
+The following recorded video demonstrates the project and its working behaviour.
 
-FreeRTOS is a real-time operating system integrated into ESP-IDF.
+**Project Demonstration Video:**
 
-The application uses "vTaskDelay()" to introduce a delay between sensor checks and avoid continuously polling the input without a pause.
+[https://youtu.be/_jxKhquhB2U?si=ze9IyrRj-AkAL93C]
 
-10. Source Code
+## 📂 Repository Structure
 
-The main application source code is available in:
-
-main/hello_world_main.c
-
-The application is written in Embedded C using ESP-IDF APIs.
-
-11. Project Demonstration Video
-
-The following recorded video demonstrates the working behaviour of the ESP32 IR Object Counter project.
-
-The video is a silent demonstration and does not include voice narration.
-
-Demonstration highlights:
-
-- IR sensor object detection.
-- Object count displayed on the OLED screen.
-- LED response during object detection.
-
-Project Demonstration Video:
-
-"Watch the ESP32 IR Object Counter Demonstration Video" (https://youtu.be/_jxKhquhB2U?si=ze9IyrRj-AkAL93C)
-
-12. Expected Output
-
-When an object is detected:
-
-- The IR sensor output changes.
-- The ESP32 reads the detection signal.
-- The object count increases after valid detection.
-- The LED turns ON.
-- The OLED displays the updated count.
-
-When the object is removed:
-
-- The sensor returns to its normal state.
-- The LED turns OFF.
-- The displayed count remains available.
-
-13. Applications
-
-- Basic object counting systems.
-- Entry and exit monitoring prototypes.
-- Product counting on small conveyor systems.
-- Automated monitoring systems.
-- Embedded systems learning projects.
-
-14. Future Improvements
-
-- Add a second IR sensor for entry and exit counting.
-- Add a reset button to clear the count.
-- Store the object count in non-volatile memory.
-- Add Wi-Fi connectivity for remote monitoring.
-- Integrate MQTT for IoT-based monitoring.
-- Develop an advanced industrial object-counting prototype.
-
-15. Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-- ESP32 microcontroller programming.
-- Embedded C programming.
-- ESP-IDF development environment.
-- Digital sensor interfacing.
-- GPIO configuration and control.
-- I2C communication.
-- OLED display interfacing.
-- Software debouncing.
-- FreeRTOS delay functions.
-- Git and GitHub version control.
-
-16. Project Structure
-
+```text
 ESP32_IR_Object_Counter/
 │
 ├── main/
-│   ├── CMakeLists.txt
-│   └── hello_world_main.c
+│   └── main.c
 │
-├── .devcontainer/
-├── .vscode/
-├── .clangd
-├── .gitignore
 ├── CMakeLists.txt
+├── sdkconfig
 ├── README.md
-├── sdkconfig.ci
-└── IR OBJECT COUNTER CIRCUIT DIAGRAM.jpeg
+└── .gitignore
+```
 
-17. Author
+*Note: The structure above represents the main ESP-IDF project files. Keep your actual project structure if it contains additional source files or component folders.*
 
-Embedded Systems Project
+## 🚀 Applications
 
-Developed using ESP32 and ESP-IDF.
+- Object detection systems
+- Basic production-line counting
+- Entry and exit counting systems
+- Smart automation projects
+- Embedded monitoring systems
 
-GitHub Repository:
+## 📚 Learning Outcomes
 
-"ESP32_IR_Object_Counter" (https://github.com/thadakaudayasree-afk/ESP32_IR_Object_Counter)
+Through this project, I gained practical experience in:
+
+- Working with ESP32 microcontrollers.
+- Interfacing digital sensors.
+- Configuring GPIO pins.
+- Understanding I2C communication.
+- Displaying sensor information on an OLED.
+- Developing and flashing firmware using ESP-IDF.
+- Debugging embedded hardware and software.
+
+## 👩‍💻 Author
+
+**Udayasree**
+
+B.Tech – Electronics and Communication Engineering (ECE)
+
+GitHub: [thadakaudayasree-afk](https://github.com/thadakaudayasree-afk)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
